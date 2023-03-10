@@ -2,6 +2,9 @@
 
 Invoice Payment for WooCommerce is an extension plugin for WooCommerce that aims to facilitate the management of invoices through the platform. It sends a new invoice email notification for the client and invoice creation with a direct payment link.
 
+Plugin at WordPress marketplace 
+https://wordpress.org/plugins/lkn-wc-gateway-cielo/
+
 ## Dependencies
 
 Invoice Payment for WooCommerce plugin is dependent on WooCommerce plugin, please make sure WooCommerce is installed and properly configured before starting Invoice Payment for WooCommerce installation.
@@ -32,15 +35,4 @@ The Invoice Payment for WooCommerce plugin is now live and working.
 5) Click save;
 
 You have created your first invoice with the Invoice Payment for WooCommerce plugin.
-
-## Changelog
-
-### v1.1.0
-- Implemented invoice due date;
-- On invoice payment page load the defined payment method is open;
-- Users with shop_manager permission can generate and edit invoices;
-- Optimized JS and CSS load.
-
-### v1.0.0
-- Plugin launch.
 
