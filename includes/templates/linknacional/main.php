@@ -17,6 +17,8 @@ $order_currency = $order->get_currency();
 $order_total = $order->get_total();
 $invoice_number = $order->get_order_number();
 $invoice_created_at = $invoice_date = $order->get_date_created()->format('d/m/y');
+$invoice_client_name = "{$order->get_billing_first_name()} {$order->get_billing_last_name()}";
+$invoice_client_email = $order->get_billing_email();
 
 $items = $order->get_items();
 $invoice_payment_link = $order->get_checkout_payment_url();
@@ -93,7 +95,7 @@ ob_start();
     <header>
         <table>
             <tr>
-                <td>
+                <td id="logo-td-container">
                     <img
                         src="<?php echo $logo_base64; ?>"
                         width="160"
@@ -103,6 +105,19 @@ ob_start();
         </table>
     </header>
 
+    <table id="sender-details-table">
+        <tr>
+            <td>
+                <p><?php echo get_option('lkn_wcip_sender_details'); ?></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <hr>
+            </td>
+        </tr>
+    </table>
+
     <table id="invoice-details-table">
         <tr>
             <td>
@@ -111,28 +126,30 @@ ob_start();
         </tr>
         <tr>
             <td id="bill-to-container">
-                <div><?php echo nl2br($wcip_extra_data); ?></div>
+                <div><?php echo $invoice_client_name; ?></div>
+                <div><?php echo $invoice_client_email; ?></div>
+                <div id="extra-data-container"><?php echo nl2br($wcip_extra_data); ?></div>
             </td>
             <td id="invoice-details-column">
-                    <table>
-                        <tr>
-                            <td>
-                                <?php esc_html_e('Invoice', 'wc-invoice-payment'); ?>
-                            </td>
-                            <td>
-                                <?php echo "#$invoice_number"; ?>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <?php esc_html_e('Date', 'wc-invoice-payment'); ?>
-                            </td>
-                            <td>
-                                <?php echo $invoice_created_at; ?>
-                            </td>
-                        </tr>
-                    </table>
-                </td>
+                <table>
+                    <tr>
+                        <td>
+                            <?php esc_html_e('Invoice', 'wc-invoice-payment'); ?>
+                        </td>
+                        <td>
+                            <?php echo "#$invoice_number"; ?>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <?php esc_html_e('Date', 'wc-invoice-payment'); ?>
+                        </td>
+                        <td>
+                            <?php echo $invoice_created_at; ?>
+                        </td>
+                    </tr>
+                </table>
+            </td>
         </tr>
     </table>
 
@@ -153,7 +170,7 @@ ob_start();
 
             <tfoot>
                 <tr>
-                    <th>Totals</th>
+                    <th><?php esc_html_e('Total', 'wc-invoice-payment'); ?></th>
                     <td><?php echo "$order_currency " . to_wc_monetary_format($order_total); ?>
                     </td>
                 </tr>
@@ -163,13 +180,15 @@ ob_start();
 
     <section id="qr-code-container">
         <figure>
+            <figcaption>
+                <?php echo get_option('lkn_wcip_text_before_payment_link'); ?>
+                <span id="payment-link-container"><?php echo $invoice_payment_link; ?></span>
+            </figcaption>
             <img
                 src="data:image/png;base64, <?php echo $payment_link_qr_code; ?>"
                 width="180"
                 height="180"
             >
-            <figcaption><?php echo $invoice_payment_link; ?>
-            </figcaption>
         </figure>
     </section>
 
@@ -177,7 +196,7 @@ ob_start();
         <?php echo $wcip_footer_notes; ?>
 
         <div style="text-align: center; width: 100%; opacity: 0.2; font-size: 0.8em; margin-top: 12px;">
-            <a href="https://www.linknacional.com.br/wordpress/woocommerce/faturas/" style="text-decoration: none;">
+            <a href="https://www.linknacional.com.br/pagamento-internacional/" style="text-decoration: none;">
                 <?php _e('Invoice By Link Nacional', 'wc-invoice-payment'); ?>
             </a>
         </div>
