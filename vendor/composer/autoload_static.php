@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit13c2ea380f6f598f89b9cfcbd5fd6457
+class ComposerStaticInita966770d0973374bccd5a7d0ed294c8e
 {
     public static $prefixLengthsPsr4 = array (
         'S' => 
@@ -15,6 +15,12 @@ class ComposerStaticInit13c2ea380f6f598f89b9cfcbd5fd6457
         'M' => 
         array (
             'Masterminds\\' => 12,
+        ),
+        'L' => 
+        array (
+            'LknWc\\WcInvoicePayment\\PublicView\\' => 34,
+            'LknWc\\WcInvoicePayment\\Includes\\' => 32,
+            'LknWc\\WcInvoicePayment\\Admin\\' => 29,
         ),
         'F' => 
         array (
@@ -39,6 +45,18 @@ class ComposerStaticInit13c2ea380f6f598f89b9cfcbd5fd6457
         array (
             0 => __DIR__ . '/..' . '/masterminds/html5/src',
         ),
+        'LknWc\\WcInvoicePayment\\PublicView\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Public',
+        ),
+        'LknWc\\WcInvoicePayment\\Includes\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Includes',
+        ),
+        'LknWc\\WcInvoicePayment\\Admin\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Admin',
+        ),
         'FontLib\\' => 
         array (
             0 => __DIR__ . '/..' . '/dompdf/php-font-lib/src/FontLib',
@@ -57,9 +75,9 @@ class ComposerStaticInit13c2ea380f6f598f89b9cfcbd5fd6457
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit13c2ea380f6f598f89b9cfcbd5fd6457::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit13c2ea380f6f598f89b9cfcbd5fd6457::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit13c2ea380f6f598f89b9cfcbd5fd6457::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInita966770d0973374bccd5a7d0ed294c8e::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInita966770d0973374bccd5a7d0ed294c8e::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInita966770d0973374bccd5a7d0ed294c8e::$classMap;
 
         }, null, ClassLoader::class);
     }
