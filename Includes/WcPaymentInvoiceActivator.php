@@ -26,5 +26,15 @@ final class WcPaymentInvoiceActivator {
      * @since    1.0.0
      */
     public static function activate(): void {
+        // Adicionar endpoint para orçamentos
+        add_rewrite_endpoint('quotes', EP_ROOT | EP_PAGES);
+        
+        // Atualizar as regras de rewrite
+        flush_rewrite_rules();
+        
+        // Agendar cron job para verificar orçamentos expirados diariamente
+        if (!wp_next_scheduled('lkn_wcip_check_expired_quotes')) {
+            wp_schedule_event(time(), 'daily', 'lkn_wcip_check_expired_quotes');
+        }
     }
 }
