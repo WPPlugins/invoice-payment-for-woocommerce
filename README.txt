@@ -4,7 +4,7 @@ Donate link: https://www.linknacional.com/wordpress/plugins/
 Tags: subscription, invoice, payment, recorrente, faturas
 Requires at least: 5.7
 Tested up to: 6.8
-Stable tag: 2.6.4
+Stable tag: 2.7.0
 Requires PHP: 7.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -30,6 +30,10 @@ Now enhanced with even more advanced features, **Link Invoice Payment** is the p
 - **Payment Method Discount** – Set a percentage or fixed discount value for each payment type
 - **Payment Method Fee** – Set a percentage or fixed value to charge an additional amount for each payment type
 - **Quotes** – Create custom quotes or allow your customers to request a proposal directly on your site, fully integrated with your store's products.
+- **WooCommerce Donation Product Type** – Allows you to create a special "Donation" product type for receiving open-value monetary donations, where the donor defines the amount they wish to contribute.
+- **Item Donation Marketplace for WooCommerce** – This feature allows your users (donors) to list items they wish to donate (e.g., a sofa, clothes, food). Other users (beneficiaries) can then browse the site and request to receive these items.
+- **Dokan Integration** – Enables donations products and invoice issuing by sellers directly from the Dokan dashboard.
+
 
 And much more!
 
@@ -113,6 +117,9 @@ The Invoice Payment for WooCommerce plugin is now live and working.
 6. Edit details of your subscription.
 
 == Changelog ==
+= 2.7.0 = *10/23/2025*
+* Add donation product type..
+
 = 2.6.4 = *09/30/2025*
 * Fix payment gateway validation.
 
