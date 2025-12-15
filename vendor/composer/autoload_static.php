@@ -7,61 +7,61 @@ namespace Composer\Autoload;
 class ComposerStaticInita966770d0973374bccd5a7d0ed294c8e
 {
     public static $prefixLengthsPsr4 = array (
-        'S' => 
+        'S' =>
         array (
             'Svg\\' => 4,
             'Sabberworm\\CSS\\' => 15,
         ),
-        'M' => 
+        'M' =>
         array (
             'Masterminds\\' => 12,
         ),
-        'L' => 
+        'L' =>
         array (
             'LknWc\\WcInvoicePayment\\PublicView\\' => 34,
             'LknWc\\WcInvoicePayment\\Includes\\' => 32,
             'LknWc\\WcInvoicePayment\\Admin\\' => 29,
         ),
-        'F' => 
+        'F' =>
         array (
             'FontLib\\' => 8,
         ),
-        'D' => 
+        'D' =>
         array (
             'Dompdf\\' => 7,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Svg\\' => 
+        'Svg\\' =>
         array (
             0 => __DIR__ . '/..' . '/dompdf/php-svg-lib/src/Svg',
         ),
-        'Sabberworm\\CSS\\' => 
+        'Sabberworm\\CSS\\' =>
         array (
             0 => __DIR__ . '/..' . '/sabberworm/php-css-parser/src',
         ),
-        'Masterminds\\' => 
+        'Masterminds\\' =>
         array (
             0 => __DIR__ . '/..' . '/masterminds/html5/src',
         ),
-        'LknWc\\WcInvoicePayment\\PublicView\\' => 
+        'LknWc\\WcInvoicePayment\\PublicView\\' =>
         array (
             0 => __DIR__ . '/../..' . '/Public',
         ),
-        'LknWc\\WcInvoicePayment\\Includes\\' => 
+        'LknWc\\WcInvoicePayment\\Includes\\' =>
         array (
             0 => __DIR__ . '/../..' . '/Includes',
         ),
-        'LknWc\\WcInvoicePayment\\Admin\\' => 
+        'LknWc\\WcInvoicePayment\\Admin\\' =>
         array (
             0 => __DIR__ . '/../..' . '/Admin',
         ),
-        'FontLib\\' => 
+        'FontLib\\' =>
         array (
             0 => __DIR__ . '/..' . '/dompdf/php-font-lib/src/FontLib',
         ),
-        'Dompdf\\' => 
+        'Dompdf\\' =>
         array (
             0 => __DIR__ . '/..' . '/dompdf/dompdf/src',
         ),
