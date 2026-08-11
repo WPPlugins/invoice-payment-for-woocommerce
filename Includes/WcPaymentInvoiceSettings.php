@@ -18,6 +18,7 @@ final class WcPaymentInvoiceSettings
         // Defer tab registration to init so the textdomain is already loaded
         $this->register_all_settings_tabs();
         $this->loader->add_action('admin_head', $this, 'fixSettingsTabs');
+        add_filter('woocommerce_admin_settings_sanitize_option', array($this, 'sanitize_wp_editor_field'), 10, 3);
     }
 
     function fixSettingsTabs() {
@@ -178,6 +179,17 @@ final class WcPaymentInvoiceSettings
             </td>
         </tr>
 <?php
+    }
+
+    /**
+     * Sanitiza campos lkn_wp_editor — preserva HTML e quebras de linha.
+     */
+    public function sanitize_wp_editor_field($value, $option, $raw_value)
+    {
+        if (isset($option['type']) && $option['type'] === 'lkn_wp_editor') {
+            return wp_kses_post($raw_value);
+        }
+        return $value;
     }
 
     public function render_payment_gateway_config_field($value)
@@ -1115,9 +1127,9 @@ final class WcPaymentInvoiceSettings
             $slug . 'expiration_time' => array(
                 'name'     => __('Tempo de Expiração do Código', 'wc-invoice-payment'),
                 'type'     => 'number',
-                'desc'     => __('Tempo em minutos para expiração do código OTP. Recomendado entre 5 a 15 minutos.', 'wc-invoice-payment'),
+                'desc'     => __('Tempo em minutos para expiração do código OTP. Recomendado entre 10 a 15 minutos.', 'wc-invoice-payment'),
                 'id'       => $slug . 'expiration_time',
-                'default'  => '5',
+                'default'  => '10',
                 'custom_attributes' => array(
                     'min' => '1',
                     'max' => '60',

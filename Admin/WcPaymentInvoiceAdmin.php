@@ -140,6 +140,7 @@ final class WcPaymentInvoiceAdmin
             || 'quotes_page_new-quote' === $hook
             || 'orcamentos_page_new-quote' === $hook
             || 'toplevel_page_wc-invoice-payment-quotes' === $hook
+            || 'toplevel_page_wc-invoice-payment-subscriptions' === $hook
         ) {
             wp_enqueue_style($this->plugin_name . '-admin-style', plugin_dir_url(__FILE__) . 'css/wc-invoice-payment-admin.css', array(), $this->version, 'all');
         }
@@ -176,6 +177,7 @@ final class WcPaymentInvoiceAdmin
             || 'quotes_page_new-quote' === $hook
             || 'orcamentos_page_new-quote' === $hook
             || 'admin_page_edit-quote' == $hook
+            || 'toplevel_page_wc-invoice-payment-subscriptions' === $hook
         ) {
             wp_enqueue_script($this->plugin_name . '-admin-js', plugin_dir_url(__FILE__) . 'js/wc-invoice-payment-admin.js', array('wp-i18n', 'jquery'), $this->version, false);
             wp_set_script_translations($this->plugin_name . '-admin-js', 'wc-invoice-payment', WC_PAYMENT_INVOICE_TRANSLATION_PATH);
@@ -1416,7 +1418,7 @@ final class WcPaymentInvoiceAdmin
                             ++$c;
                         } ?>
                         <?php
-                        // Shipping + total summary
+                        // Shipping
                         $shipping_items = $order->get_items('shipping');
                         $shipping_total = 0.0;
                         $shipping_label = '';
@@ -1426,11 +1428,7 @@ final class WcPaymentInvoiceAdmin
                                 $shipping_label = $si->get_method_title();
                             }
                         }
-                        $items_subtotal = 0.0;
-                        foreach ($order->get_items('line_item') as $li) {
-                            $items_subtotal += (float) $li->get_total();
-                        }
-                        $grand_total = $items_subtotal + $shipping_total;
+
                         ?>
                         <?php if ($shipping_total > 0): ?>
                         <?php
@@ -1448,10 +1446,7 @@ final class WcPaymentInvoiceAdmin
                             </div>
                         </div>
                         <?php endif; ?>
-                        <div style="padding:8px 0;font-size:14px;font-weight:700;color:#333">
-                            <?php esc_html_e('Total (products + shipping)', 'wc-invoice-payment'); ?>:
-                            <?php echo esc_html(get_woocommerce_currency_symbol($order->get_currency()) . ' ' . number_format($grand_total, $decimalQtd, $decimalSeparator, $thousandSeparator)); ?>
-                        </div>
+
                     </div>
                     <hr>
                     <?php
@@ -1573,9 +1568,9 @@ final class WcPaymentInvoiceAdmin
                         <div style="margin-bottom:10px;border-bottom:1px solid #f0f0f0;padding-bottom:10px">
                             <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
                                 <label style="font-weight:600;font-size:13px;color:#333;margin:0"><?php echo esc_html($meta['key']); ?></label>
-                                <button type="button" onclick="(function(){var t=document.getElementById('wcip-meta-<?php echo $idx; ?>');t.select();t.setSelectionRange(0,99999);navigator.clipboard.writeText(t.value);var b=this;b.innerHTML='<span class=dashicons dashicons-yes style=font-size:14px;width:14px;height:14px></span>';setTimeout(function(){b.innerHTML='<span class=dashicons dashicons-clipboard style=font-size:14px;width:14px;height:14px></span>'},1500)})()" style="padding:1px 2px;background:0 0;color:#999;border:none;cursor:pointer;line-height:1" title="<?php esc_attr_e('Copy', 'wc-invoice-payment'); ?>"><span class="dashicons dashicons-clipboard" style="font-size:14px;width:14px;height:14px"></span></button>
+                                <button type="button" onclick="(function(){var t=document.getElementById('wcip-meta-<?php echo esc_attr($idx); ?>');t.select();t.setSelectionRange(0,99999);navigator.clipboard.writeText(t.value);var b=this;b.innerHTML='<span class=dashicons dashicons-yes style=font-size:14px;width:14px;height:14px></span>';setTimeout(function(){b.innerHTML='<span class=dashicons dashicons-clipboard style=font-size:14px;width:14px;height:14px></span>'},1500)})()" style="padding:1px 2px;background:0 0;color:#999;border:none;cursor:pointer;line-height:1" title="<?php esc_attr_e('Copy', 'wc-invoice-payment'); ?>"><span class="dashicons dashicons-clipboard" style="font-size:14px;width:14px;height:14px"></span></button>
                             </div>
-                            <textarea readonly rows="1" style="width:100%;font-family:monospace;font-size:12px;background:#f8f8f8;border:1px solid #ddd;border-radius:3px;padding:6px;resize:vertical;color:#555" id="wcip-meta-<?php echo $idx; ?>"><?php echo esc_textarea($meta['value']); ?></textarea>
+                            <textarea readonly rows="1" style="width:100%;font-family:monospace;font-size:12px;background:#f8f8f8;border:1px solid #ddd;border-radius:3px;padding:6px;resize:vertical;color:#555" id="wcip-meta-<?php echo esc_attr($idx); ?>"><?php echo esc_textarea($meta['value']); ?></textarea>
                         </div>
                         <?php endforeach; ?>
                     </div>
@@ -2952,7 +2947,7 @@ final class WcPaymentInvoiceAdmin
                 $email = sanitize_email(wp_unslash($_POST['lkn_wcip_email']));
                 $expDate = sanitize_text_field(wp_unslash($_POST['lkn_wcip_exp_date']));
                 $iniDate = new DateTime();
-                $extraData = sanitize_text_field(wp_unslash($_POST['lkn_wcip_extra_data']));
+                $extraData = sanitize_textarea_field(wp_unslash($_POST['lkn_wcip_extra_data']));
                 $footerNotes = wp_kses_post(wp_unslash($_POST['lkn-wc-invoice-payment-footer-notes']));
 
                 $order = wc_create_order(
@@ -3956,7 +3951,7 @@ final class WcPaymentInvoiceAdmin
                 $email = sanitize_email(wp_unslash($_POST['lkn_wcip_email']));
                 $expDate = sanitize_text_field(wp_unslash($_POST['lkn_wcip_exp_date']));
                 $iniDate = new DateTime();
-                $extraData = sanitize_text_field(wp_unslash($_POST['lkn_wcip_extra_data']));
+                $extraData = sanitize_textarea_field(wp_unslash($_POST['lkn_wcip_extra_data']));
                 $footerNotes = wp_kses_post(wp_unslash($_POST['lkn-wc-invoice-payment-footer-notes']));
 
                 $order = wc_create_order(
